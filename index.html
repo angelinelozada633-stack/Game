@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usmart Shoot Battle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="menuScreen" class="screen active">
+      <div class="menu-card">
+        <p class="eyebrow">2D Competitive Learning Battle</p>
+        <h1 class="game-title">Usmart Shoot Battle</h1>
+        <p class="menu-subtitle">Solve questions. Land your shot. Eliminate your opponent.</p>
+
+        <div class="menu-grid">
+          <div class="menu-group">
+            <h2>Game Mode</h2>
+            <div class="button-row" id="modeButtons">
+              <button class="toggle-btn active" data-mode="pvp">Player vs Player</button>
+              <button class="toggle-btn" data-mode="cpu">Player vs CPU</button>
+            </div>
+          </div>
+
+          <div class="menu-group" id="matchCodeGroup">
+            <h2>PvP Match Code</h2>
+            <div class="match-box">
+              <div class="match-row">
+                <label for="hostCodeInput">Host / Create Code</label>
+                <input id="hostCodeInput" class="menu-input" type="text" maxlength="12" placeholder="e.g. BATTLE12" />
+              </div>
+              <div class="match-row">
+                <label for="joinCodeInput">Player 2 Join Code</label>
+                <input id="joinCodeInput" class="menu-input" type="text" maxlength="12" placeholder="Enter same code" />
+              </div>
+              <p id="matchHint" class="match-hint">Both players must use the same code to start PvP.</p>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h2>Category</h2>
+            <div class="button-row multi-row" id="categoryButtons">
+              <button class="toggle-btn active" data-category="math">Math</button>
+              <button class="toggle-btn" data-category="science">Science</button>
+              <button class="toggle-btn" data-category="english">English</button>
+              <button class="toggle-btn" data-category="history">History</button>
+              <button class="toggle-btn" data-category="literature">Literature</button>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h2>Difficulty</h2>
+            <div class="button-row" id="difficultyButtons">
+              <button class="toggle-btn active" data-difficulty="easy">Easy</button>
+              <button class="toggle-btn" data-difficulty="medium">Medium</button>
+              <button class="toggle-btn" data-difficulty="hard">Hard</button>
+            </div>
+          </div>
+
+          <div class="menu-group hidden" id="cpuGroup">
+            <h2>CPU Level</h2>
+            <div class="button-row" id="cpuButtons">
+              <button class="toggle-btn active" data-cpu="easy">Easy CPU</button>
+              <button class="toggle-btn" data-cpu="medium">Medium CPU</button>
+              <button class="toggle-btn" data-cpu="hard">Hard CPU</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="menuError" class="menu-error"></p>
+        <button id="startGameBtn" class="start-btn">Start Game</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Battle Arena</p>
+          <h2>Usmart Shoot Battle</h2>
+        </div>
+        <button id="menuBtn" class="secondary-btn">Menu</button>
+      </header>
+
+      <section class="hud-card">
+        <div class="health-block blue-side">
+          <div class="health-header">
+            <span id="p1NameLabel">Player 1</span>
+            <span id="p1HpText">5 / 5 ❤️</span>
+          </div>
+          <div class="health-track">
+            <div id="p1HealthBar" class="health-fill blue-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="round-display">
+          <span>Round</span>
+          <strong id="roundCounter">1</strong>
+          <small id="categoryLabel">Math</small>
+          <small id="roomCodeLabel" class="room-code-label"></small>
+        </div>
+
+        <div class="health-block red-side">
+          <div class="health-header">
+            <span id="p2NameLabel">Player 2</span>
+            <span id="p2HpText">5 / 5 ❤️</span>
+          </div>
+          <div class="health-track">
+            <div id="p2HealthBar" class="health-fill red-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="arena" class="arena">
+        <div class="sky-glow"></div>
+        <div class="ground-line"></div>
+
+        <div id="p1DamageFloat" class="damage-float">-1</div>
+        <div id="p2DamageFloat" class="damage-float">-1</div>
+        <div id="p1Burst" class="hit-burst"></div>
+        <div id="p2Burst" class="hit-burst"></div>
+        <div id="bullet" class="bullet hidden"></div>
+
+        <div id="fighter1" class="fighter fighter-left">
+          <div class="fighter-shadow"></div>
+          <div class="fighter-body">
+            <div class="head"><div class="hair"></div><div class="eye left-eye"></div><div class="eye right-eye"></div></div>
+            <div class="torso"></div>
+            <div class="arm rear-arm"></div>
+            <div class="arm front-arm"><div class="gun"><div id="muzzle1" class="muzzle-flash"></div></div></div>
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
+          </div>
+          <div class="fighter-tag blue-tag">P1</div>
+        </div>
+
+        <div id="fighter2" class="fighter fighter-right">
+          <div class="fighter-shadow"></div>
+          <div class="fighter-body">
+            <div class="head"><div class="hair"></div><div class="eye left-eye"></div><div class="eye right-eye"></div></div>
+            <div class="torso"></div>
+            <div class="arm rear-arm"></div>
+            <div class="arm front-arm"><div class="gun"><div id="muzzle2" class="muzzle-flash"></div></div></div>
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
+          </div>
+          <div class="fighter-tag red-tag">P2</div>
+        </div>
+      </section>
+
+      <section class="panel-grid">
+        <article class="player-panel blue-panel">
+          <div class="panel-heading">
+            <h3 id="panelTitle1">Player 1</h3>
+            <span class="status-pill blue-pill">Blue Side</span>
+          </div>
+          <p id="question1" class="question-text">7 + 8 = ?</p>
+          <div id="choices1" class="choices-grid"></div>
+          <div class="answer-row">
+            <input id="answer1" class="answer-input" type="text" inputmode="text" autocomplete="off" placeholder="Selected answer" readonly />
+            <button id="submit1" class="fire-btn">🔫</button>
+          </div>
+          <p id="feedback1" class="feedback neutral-feedback">Both players get the same question each round. Choose A, B, C, or D.</p>
+        </article>
+
+        <article class="player-panel red-panel cpu-wrapper">
+          <div class="panel-heading">
+            <h3 id="panelTitle2">Player 2</h3>
+            <span class="status-pill red-pill">Red Side</span>
+          </div>
+          <div id="cpuOverlay" class="cpu-overlay hidden">
+            <div>
+              <strong>🤖 CPU is thinking...</strong>
+              <p>Calculating the next shot...</p>
+            </div>
+          </div>
+          <p id="question2" class="question-text">6 × 9 = ?</p>
+          <div id="choices2" class="choices-grid"></div>
+          <div class="answer-row">
+            <input id="answer2" class="answer-input" type="text" inputmode="text" autocomplete="off" placeholder="Selected answer" readonly />
+            <button id="submit2" class="fire-btn">🔫</button>
+          </div>
+          <p id="feedback2" class="feedback neutral-feedback">Both players get the same question each round. Choose A, B, C, or D.</p>
+        </article>
+      </section>
+    </section>
+
+    <section id="winScreen" class="screen">
+      <div class="win-card">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="trophy">🏆</div>
+        <p class="eyebrow">Victory</p>
+        <h2 id="winnerText" class="winner-text">Player 1 Wins!</h2>
+        <p class="win-subtitle">Opponent eliminated!</p>
+
+        <div class="stats-card">
+          <div class="stat-row"><span>Hits / Attempts</span><strong id="statHits">0 / 0</strong></div>
+          <div class="stat-row"><span>Accuracy</span><strong id="statAccuracy">0%</strong></div>
+          <div class="stat-row"><span>Total Rounds</span><strong id="statRounds">0</strong></div>
+          <div class="stat-row"><span>Category / Difficulty</span><strong id="statDifficulty">Math / Easy</strong></div>
+          <div class="stat-row"><span>HP Remaining</span><strong id="statHpRemaining">0 / 5</strong></div>
+        </div>
+
+        <div class="button-row center-row">
+          <button id="restartBtn" class="start-btn small-btn">Restart</button>
+          <button id="mainMenuBtn" class="secondary-btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
